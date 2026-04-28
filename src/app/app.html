@@ -1,0 +1,71 @@
+<div id="titulo">
+  <img src="image.png" alt="imagen">
+  <h1>La Panaderica</h1>
+  <h2>Datos de la Panaderica</h2>
+  <p>C/Del trigo Nº24 28916 Madrid</p>
+  <p>Tel: 91 123 45 67</p>
+</div>
+
+<br>
+
+<div id="datos">
+  <div>
+      <label for="">Producto</label>
+      <select [(ngModel)]="seleccion" (change)="actualizarPrecio()" id="">
+        <option value="">--Seleccionar--</option>
+        <option *ngFor="let p of producto" [value]="p.nombre">{{p.nombre}}</option>
+      </select>
+  </div>
+
+  <div>
+    <label>Cantidad</label>
+    <input type="number" [(ngModel)]="cantidad" min="1">
+  </div>
+
+  <div>
+    <label for="">Precio</label>
+    <input type="text" [value]="(precio | number:'1.2-2') + ' €'" readonly>
+  </div>
+
+ <div>
+    <label>Total</label>
+    <input type="text" [value]="(precio * cantidad) | number:'1.2-2'" readonly>
+  </div>
+
+  <button (click)="agregar()">+</button>
+  <button (click)="imprimir()">imprimir</button>
+
+</div>
+
+<br>
+
+<div id="tabla">
+  <table>
+    <thead>
+      <th>Producto</th>
+      <th>Precio</th>
+      <th>Cantidad</th>
+      <th>Total</th>
+      <th>Borrar</th>
+    </thead>
+      <tbody>
+        <tr *ngFor="let linea of lista; let i = index">
+          <td>{{linea.nombre}}</td>
+          <td>{{linea.precio | number:'1.2-2'}} €</td>
+          <td>{{linea.cantidad}}</td>
+          <td>{{linea.total | number:'1.2-2'}} €</td>
+          <td><button (click)="borrar(i)">X</button></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">Total a pagar</td>
+          <td>{{total | number:'1.2-2'}} €</td>
+          <td></td>
+        </tr>
+      </tfoot>
+  
+  </table>
+</div>
+
+<router-outlet />
